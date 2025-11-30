@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Register - HMS{% endblock %}
+{% block content %}
+<center>
+  <h2>PATIENT REGISTRATION</h2>
+  <div style="border: 3px solid black; padding: 20px; width: 600px; background-color: white; margin: 20px auto;">
+    <form method="post">
+      <table style="width: 100%; border: none;">
+        <tr>
+          <td style="padding: 5px;"><label><b>Username:</b></label></td>
+          <td style="padding: 5px;"><input type="text" name="username" required style="width: 100%; padding: 5px;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Email:</b></label></td>
+          <td style="padding: 5px;"><input type="email" name="email" required style="width: 100%; padding: 5px;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Password:</b></label></td>
+          <td style="padding: 5px;"><input type="password" name="password" required style="width: 100%; padding: 5px;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Full Name:</b></label></td>
+          <td style="padding: 5px;"><input type="text" name="full_name" required style="width: 100%; padding: 5px;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Age:</b></label></td>
+          <td style="padding: 5px;"><input type="number" name="age" min="0" style="width: 100%; padding: 5px;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Gender:</b></label></td>
+          <td style="padding: 5px;">
+            <select name="gender" style="width: 100%; padding: 5px;">
+              <option value="">Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 5px;"><label><b>Contact:</b></label></td>
+          <td style="padding: 5px;"><input type="text" name="contact" style="width: 100%; padding: 5px;"></td>
+        </tr>
+      </table>
+      <button type="submit" style="width: 100%; margin-top: 15px;">REGISTER</button>
+    </form>
+    <p style="margin-top: 15px;">
+      Already have account? <a href="{{ url_for('auth.login') }}">Login here</a>
+    </p>
+  </div>
+</center>
+{% endblock %}

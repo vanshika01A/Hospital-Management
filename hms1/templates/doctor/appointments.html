@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Doctor Appointments{% endblock %}
+{% block content %}
+<h2>APPOINTMENTS</h2>
+<div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+  <form method="get">
+    <label><b>Filter by Status:</b></label><br>
+    <select name="status" style="padding: 5px; border: 2px solid black; margin-right: 10px;">
+      <option value="">All Statuses</option>
+      {% for status in ['PendingApproval','Booked', 'Completed', 'Cancelled'] %}
+        <option value="{{ status }}" {% if request.args.get('status') == status %}selected{% endif %}>
+          {{ status }}
+        </option>
+      {% endfor %}
+    </select>
+    <button type="submit">FILTER</button>
+  </form>
+</div>
+
+<div style="margin-top: 20px;">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Patient</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appointment in appointments %}
+        <tr>
+          <td>{{ appointment['date'] }}</td>
+          <td>{{ appointment['time'] }}</td>
+          <td>
+            <b>{{ appointment['patient_name'] }}</b><br>
+            <a href="{{ url_for('doctor.patient_history', patient_id=appointment['patient_id']) }}">View History</a>
+          </td>
+          <td><b>{{ appointment['status'] }}</b></td>
+          <td>
+            {% if appointment['status'] == 'PendingApproval' %}
+              <form method="post" action="{{ url_for('doctor.approve_pending', appointment_id=appointment['id']) }}" style="display: inline;">
+                <button type="submit" style="background-color: green; padding: 5px 10px; margin-right: 5px;">Approve</button>
+              </form>
+              <form method="post" action="{{ url_for('doctor.reject_pending', appointment_id=appointment['id']) }}" style="display: inline;">
+                <button type="submit" style="background-color: red; padding: 5px 10px;">Reject</button>
+              </form>
+            {% elif appointment['status'] != 'Cancelled' %}
+              <form method="post" action="{{ url_for('doctor.mark_complete', appointment_id=appointment['id']) }}" style="display: inline;">
+                <button type="submit" style="background-color: green; padding: 5px 10px; margin-right: 5px;">Complete</button>
+              </form>
+            {% endif %}
+            <a href="{{ url_for('doctor.update_treatment', appointment_id=appointment['id']) }}">
+              <button style="background-color: blue; padding: 5px 10px;">Treatment</button>
+            </a>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 30px;">No appointments found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Edit Doctor{% endblock %}
+{% block content %}
+<h2>EDIT DOCTOR</h2>
+<div style="border: 3px solid black; padding: 20px; background-color: white; max-width: 600px;">
+  <form method="post">
+    <table style="width: 100%; border: none;">
+      <tr>
+        <td style="padding: 8px;"><label><b>Full Name:</b></label></td>
+        <td style="padding: 8px;"><input type="text" name="full_name" value="{{ doctor['full_name'] }}" required style="width: 100%; padding: 5px; border: 2px solid black;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 8px;"><label><b>Specialization:</b></label></td>
+        <td style="padding: 8px;"><input type="text" name="specialization" value="{{ doctor['specialization'] }}" required style="width: 100%; padding: 5px; border: 2px solid black;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 8px;"><label><b>Department:</b></label></td>
+        <td style="padding: 8px;">
+          <select name="department_id" style="width: 100%; padding: 5px; border: 2px solid black;">
+            {% for dept in departments %}
+              <option value="{{ dept['id'] }}" {% if doctor['department_id'] == dept['id'] %}selected{% endif %}>
+                {{ dept['name'] }}
+              </option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 8px;"><label><b>Blacklist:</b></label></td>
+        <td style="padding: 8px;">
+          <input type="checkbox" name="is_blacklisted" id="blacklisted" {% if doctor['is_blacklisted'] %}checked{% endif %} />
+          <label for="blacklisted">Blacklist this doctor</label>
+        </td>
+      </tr>
+    </table>
+    <div style="margin-top: 15px; text-align: right;">
+      <a href="{{ url_for('admin.doctors') }}"><button type="button" style="background-color: gray; margin-right: 10px;">BACK</button></a>
+      <button type="submit">SAVE CHANGES</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

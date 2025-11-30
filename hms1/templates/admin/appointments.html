@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}All Appointments{% endblock %}
+{% block content %}
+<h2>ALL APPOINTMENTS</h2>
+<div style="margin-top: 20px;">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Patient</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appointment in appointments %}
+        <tr>
+          <td><b>{{ appointment['id'] }}</b></td>
+          <td>{{ appointment['date'] }}</td>
+          <td>{{ appointment['time'] }}</td>
+          <td>{{ appointment['doctor_name'] }}</td>
+          <td>{{ appointment['patient_name'] }}</td>
+          <td><b>{{ appointment['status'] }}</b></td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 30px;">No appointments.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

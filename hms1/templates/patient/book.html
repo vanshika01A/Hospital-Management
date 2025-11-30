@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<h2>BOOK APPOINTMENT</h2>
+
+<div style="display: inline-block; width: 45%; vertical-align: top; margin-right: 5%;">
+  <div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+    <h3>{{ doctor['full_name'] }}</h3>
+    <p><b>Specialization:</b> {{ doctor['specialization'] }}</p>
+    <p><b>Email:</b> {{ doctor['email'] }}</p>
+  </div>
+
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    <h3>AVAILABILITY</h3>
+    {% if availability %}
+      {% for day, slots in availability.items() %}
+        <div style="border: 2px solid black; padding: 10px; margin-bottom: 10px; background-color: #f0f0f0;">
+          <b>{{ day }}</b><br>
+          {{ slots|join(', ') }}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; padding: 20px;"><b>Doctor has not published availability.</b></p>
+    {% endif %}
+  </div>
+</div>
+
+<div style="display: inline-block; width: 45%; vertical-align: top;">
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    <h3>BOOK / RESCHEDULE</h3>
+    
+    {% if pending_choice %}
+      <div style="background-color: #FFFF00; border: 2px solid black; padding: 10px; margin-bottom: 15px;">
+        <b>Slot is not available. {{ pending_choice.reason }}</b>
+        <form method="post" style="margin-top: 10px;">
+          <input type="hidden" name="date" value="{{ pending_choice.date }}">
+          <input type="hidden" name="time" value="{{ pending_choice.time }}">
+          <input type="hidden" name="appointment_id" value="{{ pending_choice.appointment_id }}">
+          <input type="hidden" name="confirm_pending" value="yes">
+          <button type="submit" style="width: 100%; background-color: orange;">REQUEST DOCTOR APPROVAL</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <form method="post">
+      <div style="margin-bottom: 15px;">
+        <label><b>Date:</b></label><br>
+        <input type="date" name="date" value="{{ selected_date or '' }}" required 
+               style="width: 100%; padding: 8px; border: 2px solid black;">
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label><b>Time:</b></label><br>
+        <input type="time" name="time" value="{{ selected_time or '' }}" required 
+               style="width: 100%; padding: 8px; border: 2px solid black;">
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label><b>Existing Appointment ID (optional):</b></label><br>
+        <input type="number" name="appointment_id" placeholder="Enter to reschedule" 
+               style="width: 100%; padding: 8px; border: 2px solid black;">
+      </div>
+      <button type="submit" style="width: 100%;">SUBMIT</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

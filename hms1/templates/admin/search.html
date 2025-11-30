@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h2>SEARCH</h2>
+<div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+  <form method="get">
+    <input type="text" name="q" placeholder="Search term" value="{{ query }}" 
+           style="width: 60%; padding: 8px; border: 2px solid black; display: inline-block;">
+    <select name="scope" style="padding: 8px; border: 2px solid black; margin-left: 10px;">
+      <option value="doctor" {% if scope == 'doctor' %}selected{% endif %}>Doctor</option>
+      <option value="patient" {% if scope == 'patient' %}selected{% endif %}>Patient</option>
+    </select>
+    <button type="submit" style="padding: 8px 20px; margin-left: 10px;">SEARCH</button>
+  </form>
+</div>
+
+{% if scope == 'doctor' %}
+  <h3>DOCTOR RESULTS</h3>
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    {% if doctors %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for doctor in doctors %}
+            <tr>
+              <td><b>{{ doctor['full_name'] }}</b></td>
+              <td>{{ doctor['specialization'] }}</td>
+              <td>{{ doctor['department_name'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="text-align: center; padding: 30px;"><b>No doctors found.</b></p>
+    {% endif %}
+  </div>
+{% else %}
+  <h3>PATIENT RESULTS</h3>
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    {% if patients %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for patient in patients %}
+            <tr>
+              <td><b>{{ patient['full_name'] }}</b></td>
+              <td>{{ patient['contact'] or '-' }}</td>
+              <td>{{ patient['id'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="text-align: center; padding: 30px;"><b>No patients found.</b></p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

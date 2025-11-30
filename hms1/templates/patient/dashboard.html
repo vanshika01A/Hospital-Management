@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ patient['full_name'] }}</h2>
+
+<div style="margin: 20px 0;">
+  <table style="width: 100%; max-width: 700px;">
+    <tr>
+      <td style="background-color: #90EE90; padding: 15px; text-align: center; border: 3px solid black;">
+        <h4>Upcoming</h4>
+        <h2 style="margin: 0; color: #0000ff;">{{ upcoming|length }}</h2>
+      </td>
+      <td style="background-color: #ADD8E6; padding: 15px; text-align: center; border: 3px solid black;">
+        <h4>Departments</h4>
+        <h2 style="margin: 0; color: #0000ff;">{{ departments|length }}</h2>
+      </td>
+      <td style="background-color: #FFB6C1; padding: 15px; text-align: center; border: 3px solid black;">
+        <h4>Recent Visits</h4>
+        <h2 style="margin: 0; color: #0000ff;">{{ history|length }}</h2>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div style="margin-top: 30px;">
+  <h3>UPCOMING APPOINTMENTS</h3>
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    {% if upcoming %}
+      {% for item in upcoming %}
+        <div style="border: 2px solid black; padding: 10px; margin-bottom: 10px; background-color: #f0f0f0;">
+          <b>Date: {{ item['date'] }} | Time: {{ item['time'] }}</b><br>
+          Doctor: {{ item['doctor_name'] }} ({{ item['specialization'] }})<br>
+          Status: <b>{{ item['status'] }}</b>
+          <form method="post" action="{{ url_for('patient.cancel', appointment_id=item['id']) }}" style="display: inline; margin-left: 20px;">
+            <button type="submit" onclick="return confirm('Cancel appointment?')" style="background-color: red; padding: 5px 10px;">Cancel</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; padding: 20px;"><b>No appointments.</b></p>
+    {% endif %}
+    <p><a href="{{ url_for('patient.search_doctor') }}">Find Doctor</a></p>
+  </div>
+</div>
+
+<div style="margin-top: 30px;">
+  <h3>DEPARTMENTS</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Department Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dept in departments %}
+        <tr>
+          <td><b>{{ dept['name'] }}</b></td>
+          <td>{{ dept['description'] }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="2" style="text-align: center; padding: 20px;">No departments.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div style="margin-top: 30px;">
+  <h3>RECENT HISTORY</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Doctor</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for visit in history %}
+        <tr>
+          <td>{{ visit['date'] }}</td>
+          <td>{{ visit['doctor_name'] }}</td>
+          <td><b>{{ visit['status'] }}</b></td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="3" style="text-align: center; padding: 20px;">No history.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

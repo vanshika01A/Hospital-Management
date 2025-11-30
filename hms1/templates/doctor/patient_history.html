@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Patient History{% endblock %}
+{% block content %}
+<h2>PATIENT HISTORY - {{ patient['full_name'] }}</h2>
+<div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+  <p><b>Age:</b> {{ patient['age'] or 'N/A' }} | <b>Contact:</b> {{ patient['contact'] or 'N/A' }} | <b>Blood group:</b> {{ patient['blood_group'] or 'N/A' }}</p>
+</div>
+
+<div style="margin-top: 20px;">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in treatments %}
+        <tr>
+          <td>{{ entry['date'] }} {{ entry['time'] }}</td>
+          <td><b>{{ entry['status'] }}</b></td>
+          <td>{{ entry['diagnosis'] or '-' }}</td>
+          <td>{{ entry['prescription'] or '-' }}</td>
+          <td>{{ entry['notes'] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 30px;">No history.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

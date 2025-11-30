@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, Dr. {{ doctor['full_name'] }}</h2>
+
+<div style="margin-top: 20px;">
+  <div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+    <h3>UPDATE AVAILABILITY (Next 7 Days)</h3>
+    <form method="post">
+      {% for day in week_dates %}
+        <div style="margin-bottom: 10px;">
+          <label><b>{{ day }}:</b></label><br>
+          <input type="text" name="slot_{{ day }}" placeholder="e.g. 09:00,11:30,14:00" 
+                 value="{{ availability.get(day, [])|join(', ') }}" 
+                 style="width: 100%; padding: 5px; border: 2px solid black;">
+        </div>
+      {% endfor %}
+      <button type="submit" style="width: 100%; margin-top: 10px;">SAVE AVAILABILITY</button>
+    </form>
+  </div>
+
+  <div style="border: 3px solid black; padding: 15px; background-color: white; margin-bottom: 20px;">
+    <h3>UPCOMING APPOINTMENTS</h3>
+    {% if upcoming %}
+      {% for item in upcoming %}
+        <div style="border: 2px solid black; padding: 10px; margin-bottom: 10px; background-color: #f0f0f0;">
+          <b>Date: {{ item['date'] }} | Time: {{ item['time'] }}</b><br>
+          Patient: {{ item['patient_name'] }}<br>
+          Status: <b>{{ item['status'] }}</b>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; padding: 20px;"><b>No upcoming appointments.</b></p>
+    {% endif %}
+  </div>
+
+  <div style="border: 3px solid black; padding: 15px; background-color: white;">
+    <h3>THIS WEEK</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Patient</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appt in weekly %}
+          <tr>
+            <td>{{ appt['date'] }}</td>
+            <td>{{ appt['time'] }}</td>
+            <td>{{ appt['patient_name'] }}</td>
+            <td><b>{{ appt['status'] }}</b></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 20px;">No appointments.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Treatment Update{% endblock %}
+{% block content %}
+<h2>TREATMENT FOR {{ appointment['patient_name'] }}</h2>
+<div style="border: 3px solid black; padding: 20px; background-color: white; max-width: 700px;">
+  <p><b>Appointment:</b> {{ appointment['date'] }} {{ appointment['time'] }} | <b>Status:</b> {{ appointment['status'] }}</p>
+  <form method="post">
+    <div style="margin-bottom: 15px;">
+      <label><b>Diagnosis:</b></label><br>
+      <textarea name="diagnosis" rows="4" style="width: 100%; padding: 5px; border: 2px solid black;">{{ treatment['diagnosis'] if treatment else '' }}</textarea>
+    </div>
+    <div style="margin-bottom: 15px;">
+      <label><b>Prescription:</b></label><br>
+      <textarea name="prescription" rows="4" style="width: 100%; padding: 5px; border: 2px solid black;">{{ treatment['prescription'] if treatment else '' }}</textarea>
+    </div>
+    <div style="margin-bottom: 15px;">
+      <label><b>Notes:</b></label><br>
+      <textarea name="notes" rows="4" style="width: 100%; padding: 5px; border: 2px solid black;">{{ treatment['notes'] if treatment else '' }}</textarea>
+    </div>
+    <button type="submit" style="width: 100%;">SAVE TREATMENT</button>
+  </form>
+</div>
+{% endblock %}

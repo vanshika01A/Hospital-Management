@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Medical History{% endblock %}
+{% block content %}
+<h2>APPOINTMENT & TREATMENT HISTORY</h2>
+<div style="margin-top: 20px;">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Doctor</th>
+        <th>Status</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in appointments %}
+        <tr>
+          <td>{{ row['date'] }} {{ row['time'] }}</td>
+          <td>{{ row['doctor_name'] }}</td>
+          <td><b>{{ row['status'] }}</b></td>
+          <td>{{ row['diagnosis'] or '-' }}</td>
+          <td>{{ row['prescription'] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 30px;">No history recorded.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
